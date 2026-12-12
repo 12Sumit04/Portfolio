@@ -17,13 +17,19 @@
     <header>
         <nav class="navbar">
             <a href="#" class="logo">SUMIT</a>
-
+          
+            
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
         </nav>
     </header>
 
@@ -98,52 +104,19 @@
         <!-- Projects Section -->
         <section id="projects" class="projects">
 
-            <p class="section-label">03 / SELECTED WORK</p>
+          <p class="section-label">03 / SELECTED WORK</p>
 
-            <h2>Projects & Experiments.</h2>
+          <h2>Projects & Experiments.</h2>
+          <div class="project-filters">
+             <button class="filter-btn active" data-filter="All">All</button>
+             <button class="filter-btn" data-filter="HTML/CSS">HTML/CSS</button>
+             <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+          </div>
+         <div class="project-container" id="project-container">
 
-            <div class="project-container">
+         </div>
 
-                <article class="project-card">
-                    <p class="project-number">01</p>
-
-                    <h3>WebShield</h3>
-
-                    <p>
-                        An AI-assisted web application security scanner
-                        designed to identify potential vulnerabilities
-                        in uploaded codebases.
-                    </p>
-
-                    <p class="project-tech">
-                        Python · Flask · HTML · CSS
-                    </p>
-
-                    <!-- Add your GitHub project link later -->
-                    <a href="https://github.com/12Sumit04/WebShield-" class="project-link">
-                        View Project →
-                    </a>
-                </article>
-
-
-                <article class="project-card">
-                    <p class="project-number">02</p>
-
-                    <h3>Coming Soon</h3>
-
-                    <p>
-                        More projects and experiments will be added
-                        as I continue learning and building.
-                    </p>
-
-                    <p class="project-tech">
-                        Learning · Building · Exploring
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
+         </section>
 
 
         <!-- Contact Section -->
@@ -174,6 +147,6 @@
         <p>© 2026 Sumit Vishwakarma. All rights reserved.</p>
         <p>Designed & built with curiosity.</p>
     </footer>
-
+ <script src="script.js"></script>
 </body>
 </html>
