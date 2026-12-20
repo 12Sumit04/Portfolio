@@ -37,3 +37,12 @@ Sumit Vishwakarma
 
 - GitHub: https://github.com/12Sumit04
 - LinkedIn: https://www.linkedin.com/in/sumit-vishwakarma-800506437/
+
+### Week 3 Features
+
+- Integrated GitHub REST API to fetch public repositories.
+- Dynamically displays repository names, descriptions, programming languages, and star counts.
+- Added loading and error messages for API requests.
+- Implemented dark mode and light mode.
+- Used localStorage to remember the selected theme after refreshing.
+- Added responsive GitHub repository cards.
