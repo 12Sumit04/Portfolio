@@ -120,3 +120,104 @@ button.classList.add("active");
 
 // Display projects
 renderProjects(projects);
+// GitHub API URL
+const GITHUB_API = "https://api.github.com/users/12Sumit04/repos";
+
+// Select repository container
+const reposContainer = document.querySelector("#repos-container");
+
+// Fetch repositories
+async function loadRepos() {
+
+    try {
+
+        // Send API request
+        const response = await fetch(GITHUB_API);
+
+        // Check response status
+        if (!response.ok) {
+            throw new Error("Failed to fetch repositories");
+        }
+
+        // Convert response into JSON
+        const repos = await response.json();
+
+        console.log("GitHub repositories:", repos);
+
+        // Sort repositories by recently updated
+        repos.sort(function(a, b) {
+            return new Date(b.updated_at) - new Date(a.updated_at);
+        });
+
+        // Remove loading message
+        reposContainer.innerHTML = "";
+
+        // Generate repository cards
+        repos.forEach(function(repo) {
+
+            reposContainer.innerHTML += `
+                <article class="repo-card">
+
+                    <h3>${repo.name}</h3>
+
+                    <p>${repo.description || "No description yet."}</p>
+
+                    <p>Language: ${repo.language || "Not specified"}</p>
+
+                    <p>⭐ ${repo.stargazers_count} Stars</p>
+
+                    <a href="${repo.html_url}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Repository →
+                    </a>
+
+                </article>
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+        reposContainer.innerHTML = `
+            <p>Unable to load repositories. Please try again later.</p>
+        `;
+
+    }
+
+}
+
+// Execute function
+loadRepos();
+// Dark Mode Toggle
+
+const themeToggle = document.querySelector("#theme-toggle");
+
+// Load saved theme
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    themeToggle.textContent = "☀";
+}
+
+// Toggle theme on click
+themeToggle.addEventListener("click", function () {
+
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "☀";
+
+    } else {
+
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "☾";
+
+    }
+
+});

@@ -9,6 +9,34 @@
     --grey: #77736D;
     --accent: #B8AA96;
     --white: #FFFFFF;
+
+    --section-bg: #EEE9E0;
+    --section-contrast: #171717;
+    --contrast-text: #F5F1E9;
+    --muted-text: #C5BFB6;
+
+    --border-color: #DED7CC;
+    --card-bg: #FFFFFF;
+
+    --shadow: rgba(0, 0, 0, 0.07);
+}
+
+body.dark {
+    --background: #171717;
+    --black: #F5F1E9;
+    --grey: #B8B8B8;
+    --accent: #B8AA96;
+    --white: #252525;
+
+    --section-bg: #202020;
+    --section-contrast: #252525;
+    --contrast-text: #F5F1E9;
+    --muted-text: #C5BFB6;
+
+    --border-color: #444444;
+    --card-bg: #252525;
+
+    --shadow: rgba(0, 0, 0, 0.25);
 }
 
 * {
@@ -23,6 +51,7 @@ body {
     color: var(--black);
     font-family: Arial, sans-serif;
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -66,6 +95,35 @@ header {
 
 .nav-links a:hover {
     color: var(--black);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--black);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Theme toggle */
+
+#theme-toggle {
+    background: transparent;
+    color: var(--black);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background-color: var(--black);
+    color: var(--background);
+    transform: rotate(15deg);
 }
 
 
@@ -122,7 +180,7 @@ header {
 
 .hero-button:hover {
     background-color: var(--accent);
-    color: var(--black);
+    color: #171717;
     transform: translateY(-4px);
 }
 
@@ -141,8 +199,8 @@ header {
 
 .about {
     padding: 120px 12%;
-    background-color: var(--black);
-    color: var(--background);
+    background-color: var(--section-contrast);
+    color: var(--contrast-text);
 }
 
 .about h2,
@@ -161,7 +219,7 @@ header {
 
 .about > p:last-child {
     max-width: 700px;
-    color: #C5BFB6;
+    color: var(--muted-text);
     font-size: 18px;
 }
 
@@ -183,7 +241,7 @@ header {
 
 .skills-list span {
     padding: 12px 25px;
-    border: 1px solid #D5CEC3;
+    border: 1px solid var(--border-color);
     border-radius: 30px;
     font-size: 14px;
     transition: all 0.3s ease;
@@ -202,7 +260,7 @@ header {
 
 .projects {
     padding: 120px 8%;
-    background-color: #EEE9E0;
+    background-color: var(--section-bg);
 }
 
 .project-container {
@@ -214,14 +272,14 @@ header {
 .project-card {
     flex: 1;
     padding: 40px;
-    background-color: var(--background);
-    border: 1px solid #E0D9CE;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 15px 35px var(--shadow);
 }
 
 .project-number {
@@ -256,7 +314,85 @@ header {
 
 
 /* ==============================
-   7. CONTACT SECTION
+   7. PROJECT FILTERS
+================================= */
+
+.project-filters {
+    display: flex;
+    gap: 12px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--black);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--black);
+    color: var(--background);
+}
+
+
+/* ==============================
+   8. GITHUB REPOSITORIES
+================================= */
+
+.github-repos {
+    padding: 100px 8%;
+}
+
+#repos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.repo-card {
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.repo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px var(--shadow);
+}
+
+.repo-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.repo-card p {
+    color: var(--grey);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.repo-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--black);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 4px;
+}
+
+.repo-card a:hover {
+    color: var(--grey);
+}
+
+
+/* ==============================
+   9. CONTACT SECTION
 ================================= */
 
 .contact {
@@ -288,13 +424,13 @@ header {
 
 
 /* ==============================
-   8. FOOTER
+   10. FOOTER
 ================================= */
 
 footer {
     padding: 30px 8%;
-    background-color: var(--black);
-    color: #C5BFB6;
+    background-color: var(--section-contrast);
+    color: var(--muted-text);
     display: flex;
     justify-content: space-between;
     gap: 20px;
@@ -303,7 +439,7 @@ footer {
 
 
 /* ==============================
-   9. ANIMATIONS
+   11. ANIMATIONS
 ================================= */
 
 @keyframes fadeUp {
@@ -320,7 +456,7 @@ footer {
 
 
 /* ==============================
-   10. RESPONSIVE DESIGN
+   12. RESPONSIVE DESIGN
 ================================= */
 
 @media (max-width: 768px) {
@@ -329,12 +465,31 @@ footer {
         padding: 20px 5%;
     }
 
-    .nav-links {
-        gap: 15px;
+    .navbar {
+        position: relative;
+        gap: 12px;
     }
 
-    .nav-links a {
-        font-size: 12px;
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 25px;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 10;
+        min-width: 180px;
+    }
+
+    .nav-links.open {
+        display: flex;
     }
 
     .hero {
@@ -351,7 +506,8 @@ footer {
     .about,
     .skills,
     .projects,
-    .contact {
+    .contact,
+    .github-repos {
         padding: 80px 6%;
     }
 
@@ -368,81 +524,25 @@ footer {
         flex-direction: column;
         text-align: center;
     }
-    .menu-toggle {
-       display: block;
-       background: none;
-       border: none;
-       font-size: 28px;
-       cursor: pointer;
-    }
-
-    .nav-links {
-        display: none;
-        flex-direction: column;
-    }
-
-    .nav-links.open {
-        display: flex;
-    
-    }
 }
 
-.menu-toggle {
-    display: none;
-}/* Desktop */
-.menu-toggle {
-    display: none;
+
+/* ==============================
+   13. ACCESSIBILITY
+================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-
-    .navbar {
-        position: relative;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
-
-    .menu-toggle {
-        display: block;
-        background: none;
-        border: none;
-        font-size: 26px;
-        cursor: pointer;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 65px;
-        right: 0;
-        background: var(--background);
-        padding: 25px;
-        flex-direction: column;
-        gap: 20px;
-        z-index: 10;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-}
-.project-filters {
-    display: flex;
-    gap: 12px;
-    margin: 30px 0;
-    flex-wrap: wrap;
-}
-
-.filter-btn {
-    padding: 10px 20px;
-    border: 1px solid #B8AA96;
-    background: transparent;
-    color: var(--black);
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: var(--black);
-    color: white;
 }
